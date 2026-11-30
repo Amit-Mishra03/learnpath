@@ -14,6 +14,7 @@ import PathCatalogPage from './pages/PathCatalogPage';
 import PathDetailPage from './pages/PathDetailPage';
 import TopicDetailPage from './pages/TopicDetailPage';
 import QuizRunnerPage from './pages/QuizRunnerPage';
+import SettingsPage from './pages/SettingsPage';
 
 function RootRedirect() {
   const { user, isAuthenticated, loading } = useAuth();
@@ -93,6 +94,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['student']}>
                 <QuizRunnerPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute allowedRoles={['student']}>
+                <SettingsPage />
               </ProtectedRoute>
             }
           />

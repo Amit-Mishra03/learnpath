@@ -68,19 +68,18 @@ export function AuthProvider({ children }) {
     return loggedInUser;
   };
 
-  const register = async ({ name, email, password, learningGoal }) => {
-    const response = await api.post('/auth/register', {
-      name,
-      email,
-      password,
-      learningGoal,
-    });
+  const register = async (payload) => {
+    const response = await api.post('/auth/register', payload);
     const { token: newToken, user: registeredUser } = response.data;
     localStorage.setItem(TOKEN_STORAGE_KEY, newToken);
     setToken(newToken);
     setUser(registeredUser);
     return registeredUser;
   };
+
+  const updateUser = useCallback((updatedUser) => {
+    setUser((prev) => (prev ? { ...prev, ...updatedUser } : updatedUser));
+  }, []);
 
   const logout = () => {
     clearSession();
@@ -97,6 +96,7 @@ export function AuthProvider({ children }) {
         register,
         logout,
         refreshUser,
+        updateUser,
       }}
     >
       {children}

@@ -35,6 +35,45 @@ const userSchema = new Schema(
       default: '',
       trim: true,
     },
+    phone: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    bio: {
+      type: String,
+      maxlength: [300, 'Bio cannot exceed 300 characters'],
+      default: '',
+    },
+    avatarUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    enrollment: {
+      enrollmentNumber: {
+        type: String,
+        trim: true,
+        unique: true,
+        sparse: true,
+      },
+      institution: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      department: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      semester: {
+        type: Number,
+        min: 1,
+        max: 8,
+        default: 1,
+      },
+    },
   },
   { timestamps: true }
 );

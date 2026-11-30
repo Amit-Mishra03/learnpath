@@ -518,6 +518,14 @@ async function seed() {
         passwordHash: studentPasswordHash,
         role: 'student',
         learningGoal: 'Full-Stack Web Developer',
+        phone: '+91 9876543210',
+        bio: 'Final-year CSE student building full-stack MERN projects.',
+        enrollment: {
+          enrollmentNumber: 'LP-2026-001',
+          institution: 'National Institute of Engineering',
+          department: 'CSE',
+          semester: 7,
+        },
       },
     ]);
 

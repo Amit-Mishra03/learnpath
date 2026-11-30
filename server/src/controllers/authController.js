@@ -1,18 +1,9 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
-
-function formatUser(user) {
-  return {
-    id: user._id,
-    name: user.name,
-    email: user.email,
-    role: user.role,
-    activePathId: user.activePathId,
-    learningGoal: user.learningGoal,
-    createdAt: user.createdAt,
-  };
-}
+const LearningPath = require('../models/LearningPath');
+const { formatUser } = require('../utils/userFormatter');
 
 function signToken(user) {
   if (!process.env.JWT_SECRET) {
@@ -31,7 +22,19 @@ function signToken(user) {
  */
 async function register(req, res, next) {
   try {
-    const { name, email, password, learningGoal } = req.body;
+    const {
+      name,
+      email,
+      password,
+      learningGoal,
+      phone,
+      enrollmentNumber,
+      institution,
+      department,
+      semester,
+      activePathId,
+      enrollment: nestedEnrollment,
+    } = req.body;
 
     if (!name || !name.trim() || !email || !email.trim() || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required.' });
@@ -52,13 +55,65 @@ async function register(req, res, next) {
       return res.status(409).json({ message: 'An account with this email already exists.' });
     }
 
+    const rawEnrollmentNumber =
+      enrollmentNumber ?? nestedEnrollment?.enrollmentNumber ?? '';
+    const trimmedEnrollmentNumber =
+      typeof rawEnrollmentNumber === 'string' ? rawEnrollmentNumber.trim() : '';
+
+    if (trimmedEnrollmentNumber) {
+      const existingEnrollment = await User.findOne({
+        'enrollment.enrollmentNumber': trimmedEnrollmentNumber,
+      });
+      if (existingEnrollment) {
+        return res
+          .status(409)
+          .json({ message: 'An account with this enrollment number already exists.' });
+      }
+    }
+
+    let validatedActivePathId = null;
+    if (activePathId) {
+      if (!mongoose.Types.ObjectId.isValid(activePathId)) {
+        return res.status(400).json({ message: 'Invalid activePathId.' });
+      }
+      const pathExists = await LearningPath.exists({ _id: activePathId });
+      if (!pathExists) {
+        return res.status(404).json({ message: 'Selected learning path not found.' });
+      }
+      validatedActivePathId = activePathId;
+    }
+
+    const rawSemester = semester ?? nestedEnrollment?.semester;
+    let parsedSemester = 1;
+    if (rawSemester !== undefined && rawSemester !== null && rawSemester !== '') {
+      parsedSemester = Number(rawSemester);
+      if (!Number.isInteger(parsedSemester) || parsedSemester < 1 || parsedSemester > 8) {
+        return res.status(400).json({ message: 'Semester must be a number between 1 and 8.' });
+      }
+    }
+
+    const rawInstitution = institution ?? nestedEnrollment?.institution ?? '';
+    const rawDepartment = department ?? nestedEnrollment?.department ?? '';
+
+    const enrollmentPayload = {
+      institution: typeof rawInstitution === 'string' ? rawInstitution.trim() : '',
+      department: typeof rawDepartment === 'string' ? rawDepartment.trim() : '',
+      semester: parsedSemester,
+    };
+    if (trimmedEnrollmentNumber) {
+      enrollmentPayload.enrollmentNumber = trimmedEnrollmentNumber;
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({
       name: name.trim(),
       email: normalizedEmail,
       passwordHash,
       role: 'student',
+      activePathId: validatedActivePathId,
       learningGoal: typeof learningGoal === 'string' ? learningGoal.trim() : '',
+      phone: typeof phone === 'string' ? phone.trim() : '',
+      enrollment: enrollmentPayload,
     });
 
     const token = signToken(user);
