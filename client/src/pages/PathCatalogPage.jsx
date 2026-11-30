@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, CheckCircle2, Compass, Layers, Search } from 'lucide-react';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import StudentNavbar from '../components/StudentNavbar';
 
 const DIFFICULTY_STYLES = {
@@ -13,6 +14,7 @@ const DIFFICULTY_STYLES = {
 
 export default function PathCatalogPage() {
   const { refreshUser } = useAuth();
+  const toast = useToast();
   const [paths, setPaths] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -50,7 +52,7 @@ export default function PathCatalogPage() {
     setSelectingId(pathId);
     setError('');
     try {
-      await api.post('/progress/select-path', { pathId });
+      const res = await api.post('/progress/select-path', { pathId });
       setPaths((prev) =>
         prev.map((p) => ({
           ...p,
@@ -58,6 +60,7 @@ export default function PathCatalogPage() {
         }))
       );
       await refreshUser();
+      toast.success(res.data.message || 'Active learning path updated.');
     } catch (err) {
       setError(err.response?.data?.message || 'Could not set active learning path.');
     } finally {

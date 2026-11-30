@@ -17,6 +17,7 @@ import {
   Video,
 } from 'lucide-react';
 import api from '../api/axios';
+import { useToast } from '../context/ToastContext';
 import StudentNavbar from '../components/StudentNavbar';
 import TopicStatusBadge from '../components/TopicStatusBadge';
 
@@ -50,6 +51,7 @@ const RESOURCE_META = {
 
 export default function TopicDetailPage() {
   const { topicId } = useParams();
+  const toast = useToast();
   const [topic, setTopic] = useState(null);
   const [loading, setLoading] = useState(true);
   const [updatingStatus, setUpdatingStatus] = useState(false);
@@ -83,6 +85,7 @@ export default function TopicDetailPage() {
     try {
       const res = await api.patch(`/progress/topic/${topicId}`, { status: newStatus });
       setActionMessage(res.data.message);
+      toast.success(res.data.message);
       setTopic((prev) =>
         prev
           ? {

@@ -8,16 +8,27 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((origin) => origin.trim());
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      const err = new Error(`CORS policy blocked origin: ${origin}`);
+      err.statusCode = 403;
+      return callback(err);
+    },
     credentials: true,
   })
 );
@@ -40,12 +51,6 @@ app.use('/api', (req, res) => {
   res.status(404).json({ message: `Route ${req.originalUrl} not found.` });
 });
 
-app.use((err, req, res, next) => {
-  console.error(err);
-  const statusCode = err.statusCode || 500;
-  res.status(statusCode).json({
-    message: err.message || 'Internal server error.',
-  });
-});
+app.use(errorHandler);
 
 module.exports = app;

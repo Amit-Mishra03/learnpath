@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import StudentNavbar from '../components/StudentNavbar';
 import TopicStatusBadge from '../components/TopicStatusBadge';
 import RecommendationBanner from '../components/RecommendationBanner';
@@ -20,6 +21,7 @@ import RecommendationBanner from '../components/RecommendationBanner';
 export default function PathDetailPage() {
   const { pathId } = useParams();
   const { refreshUser } = useAuth();
+  const toast = useToast();
   const [pathData, setPathData] = useState(null);
   const [recommendation, setRecommendation] = useState(null);
   const [expandedStages, setExpandedStages] = useState({});
@@ -74,10 +76,11 @@ export default function PathDetailPage() {
     setSelecting(true);
     setError('');
     try {
-      await api.post('/progress/select-path', { pathId });
+      const res = await api.post('/progress/select-path', { pathId });
       setPathData((prev) => (prev ? { ...prev, isActive: true } : prev));
       const [, recRes] = await Promise.all([refreshUser(), api.get('/recommendations/next')]);
       setRecommendation(recRes.data.recommendation);
+      toast.success(res.data.message || 'Active learning path updated.');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to set active learning path.');
     } finally {

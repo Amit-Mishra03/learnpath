@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Compass, LayoutDashboard, LogOut } from 'lucide-react';
+import { BookOpen, Compass, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function StudentNavbar() {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -34,7 +36,7 @@ export default function StudentNavbar() {
             </span>
           </Link>
 
-          <nav className="flex items-center gap-1">
+          <nav className="hidden sm:flex items-center gap-1">
             {navItems.map(({ to, label, icon: Icon }) => {
               const active = isActive(to);
               return (
@@ -59,20 +61,62 @@ export default function StudentNavbar() {
           <span className="hidden lg:inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-[#2563EB]">
             Student
           </span>
-          <div className="hidden sm:block text-right">
+          <div className="hidden md:block text-right">
             <p className="text-sm font-medium text-slate-900 leading-tight">{user?.name}</p>
             <p className="text-xs text-slate-500 leading-tight">{user?.email}</p>
           </div>
           <button
             type="button"
             onClick={logout}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
           >
             <LogOut className="w-4 h-4" />
-            <span className="hidden sm:inline">Logout</span>
+            <span>Logout</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            className="sm:hidden inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] p-2 text-slate-700 hover:bg-slate-50"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
+
+      {mobileOpen && (
+        <div className="sm:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 space-y-2">
+          <div className="pb-2 border-b border-[#E2E8F0]">
+            <p className="text-sm font-semibold text-slate-900">{user?.name}</p>
+            <p className="text-xs text-slate-500">{user?.email}</p>
+          </div>
+          {navItems.map(({ to, label, icon: Icon }) => {
+            const active = isActive(to);
+            return (
+              <Link
+                key={to}
+                to={to}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+                  active ? 'bg-blue-50 text-[#2563EB]' : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={logout}
+            className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#EF4444] hover:bg-red-50"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Logout</span>
+          </button>
+        </div>
+      )}
     </header>
   );
 }
