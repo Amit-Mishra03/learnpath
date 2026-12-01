@@ -96,52 +96,52 @@ export default function PathDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#121212] text-white">
       <StudentNavbar />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <Link
           to="/paths"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#2563EB] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Learning Paths
         </Link>
 
         {loading ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-8 animate-pulse space-y-4">
-            <div className="h-6 w-40 bg-slate-200 rounded" />
-            <div className="h-8 w-2/3 bg-slate-200 rounded" />
-            <div className="h-16 w-full bg-slate-100 rounded" />
+          <div className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-8 animate-pulse space-y-4">
+            <div className="h-6 w-40 bg-zinc-800 rounded" />
+            <div className="h-8 w-2/3 bg-zinc-800 rounded" />
+            <div className="h-16 w-full bg-zinc-900 rounded" />
           </div>
         ) : error ? (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-[#EF4444]">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">
             {error}
           </div>
         ) : pathData ? (
           <>
-            <section className="bg-white rounded-2xl border border-[#E2E8F0] p-6 sm:p-8 shadow-sm space-y-5">
+            <section className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 sm:p-8 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 font-mono">
+                    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-xs font-medium text-zinc-300 font-mono">
                       {pathData.category}
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#2563EB]">
+                    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-semibold text-zinc-300">
                       {pathData.difficulty}
                     </span>
                     {pathData.isActive && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-[#10B981]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Active Path
                       </span>
                     )}
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-white">
                     {pathData.title}
                   </h1>
-                  <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-sm sm:text-base text-zinc-400 leading-relaxed">
                     {pathData.description}
                   </p>
                 </div>
@@ -151,33 +151,35 @@ export default function PathDetailPage() {
                     type="button"
                     disabled={selecting}
                     onClick={handleSetActive}
-                    className="inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors shrink-0"
+                    className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-60 transition shrink-0"
                   >
                     {selecting ? 'Activating...' : 'Set as Active Path'}
                   </button>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#E2E8F0] space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-600">
+              <div className="pt-4 border-t border-zinc-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-zinc-300">
                   <div className="flex flex-wrap items-center gap-6">
                     <span className="inline-flex items-center gap-2 font-medium">
-                      <Layers className="w-4 h-4 text-[#2563EB]" />
+                      <Layers className="w-4 h-4 text-zinc-400" />
                       {pathData.stages.length} Stages
                     </span>
                     <span className="inline-flex items-center gap-2 font-medium">
-                      <BookOpen className="w-4 h-4 text-[#10B981]" />
+                      <BookOpen className="w-4 h-4 text-emerald-400" />
                       {pathData.completedCount} / {pathData.totalTopics} Topics Completed
                     </span>
                   </div>
-                  <span className="font-mono text-sm font-semibold text-[#2563EB]">
+                  <span className="font-mono text-sm font-semibold text-white">
                     {pathData.completionPercent}%
                   </span>
                 </div>
 
-                <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#10B981] transition-all duration-300"
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      pathData.completionPercent >= 100 ? 'bg-emerald-400' : 'bg-white'
+                    }`}
                     style={{ width: `${pathData.completionPercent}%` }}
                   />
                 </div>
@@ -198,41 +200,41 @@ export default function PathDetailPage() {
                 return (
                   <div
                     key={stage._id}
-                    className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-hidden"
+                    className="bg-[#1E1E1E] rounded-xl border border-zinc-800 overflow-hidden"
                   >
                     <button
                       type="button"
                       onClick={() => toggleStage(stage._id)}
-                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-slate-50/70 transition-colors"
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-zinc-800/40 transition-colors"
                     >
                       <div className="flex items-start gap-3.5">
-                        <span className="mt-0.5 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#2563EB] text-white text-xs font-bold shrink-0">
+                        <span className="mt-0.5 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white text-zinc-950 text-xs font-bold shrink-0">
                           {stage.order}
                         </span>
                         <div>
-                          <h2 className="text-lg font-bold text-slate-900">{stage.title}</h2>
+                          <h2 className="text-lg font-semibold text-white">{stage.title}</h2>
                           {stage.description && (
-                            <p className="mt-0.5 text-sm text-slate-600">{stage.description}</p>
+                            <p className="mt-0.5 text-sm text-zinc-400">{stage.description}</p>
                           )}
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
-                        <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 font-mono">
+                        <span className="hidden sm:inline-flex items-center rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-0.5 text-xs font-medium text-zinc-300 font-mono">
                           {stageCompleted}/{stage.topics.length} done
                         </span>
                         {isExpanded ? (
-                          <ChevronUp className="w-5 h-5 text-slate-400" />
+                          <ChevronUp className="w-5 h-5 text-zinc-400" />
                         ) : (
-                          <ChevronDown className="w-5 h-5 text-slate-400" />
+                          <ChevronDown className="w-5 h-5 text-zinc-400" />
                         )}
                       </div>
                     </button>
 
                     {isExpanded && (
-                      <div className="border-t border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+                      <div className="border-t border-zinc-800 divide-y divide-zinc-800">
                         {stage.topics.length === 0 ? (
-                          <p className="px-6 py-4 text-sm text-slate-500">
+                          <p className="px-6 py-4 text-sm text-zinc-400">
                             No topics added to this stage yet.
                           </p>
                         ) : (
@@ -248,20 +250,20 @@ export default function PathDetailPage() {
                                 key={topic._id}
                                 className={`px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                                   isRecommended
-                                    ? 'bg-blue-50/40'
+                                    ? 'bg-zinc-800/45'
                                     : isLocked
-                                      ? 'bg-slate-50/60'
-                                      : 'hover:bg-[#F8FAFC]/80'
+                                      ? 'bg-zinc-900/50'
+                                      : 'hover:bg-zinc-800/30'
                                 }`}
                               >
                                 <div className="space-y-2">
                                   <div className="flex flex-wrap items-center gap-2.5">
-                                    <span className="font-mono text-xs font-semibold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded">
+                                    <span className="font-mono text-xs font-semibold text-zinc-200 bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded">
                                       {stage.order}.{topic.order}
                                     </span>
                                     <h3
                                       className={`text-base font-semibold ${
-                                        isLocked ? 'text-slate-500' : 'text-slate-900'
+                                        isLocked ? 'text-zinc-500' : 'text-white'
                                       }`}
                                     >
                                       {topic.title}
@@ -272,23 +274,23 @@ export default function PathDetailPage() {
                                       needsRevision={topic.needsRevision}
                                     />
                                     {isRecommended && (
-                                      <span className="inline-flex items-center rounded-full bg-[#2563EB] px-2 py-0.5 text-[11px] font-semibold text-white">
+                                      <span className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-zinc-950">
                                         Recommended
                                       </span>
                                     )}
                                   </div>
 
                                   {topic.description && (
-                                    <p className="text-sm text-slate-600">{topic.description}</p>
+                                    <p className="text-sm text-zinc-400">{topic.description}</p>
                                   )}
 
                                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                                    <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
-                                      <Link2 className="w-3.5 h-3.5" />
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-xs font-medium text-zinc-300">
+                                      <Link2 className="w-3.5 h-3.5 text-zinc-400" />
                                       {topic.resources?.length || 0}{' '}
                                       {topic.resources?.length === 1 ? 'resource' : 'resources'}
                                     </span>
-                                    <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-mono text-slate-600">
+                                    <span className="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 px-2 py-0.5 text-xs font-mono text-zinc-300">
                                       Pass: {topic.passingScore}%
                                     </span>
 
@@ -296,8 +298,8 @@ export default function PathDetailPage() {
                                       <span
                                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium ${
                                           topic.isUnlocked
-                                            ? 'bg-emerald-50 border-emerald-200 text-[#10B981]'
-                                            : 'bg-amber-50 border-amber-200 text-amber-800'
+                                            ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                                            : 'bg-amber-500/15 border-amber-500/30 text-amber-400'
                                         }`}
                                       >
                                         <GitBranch className="w-3.5 h-3.5" />
@@ -308,7 +310,7 @@ export default function PathDetailPage() {
                                               .join(', ')}`}
                                       </span>
                                     ) : (
-                                      <span className="inline-flex items-center rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-xs font-medium text-[#10B981]">
+                                      <span className="inline-flex items-center rounded-md bg-zinc-900 border border-zinc-700 px-2 py-0.5 text-xs font-medium text-zinc-300">
                                         No prerequisites
                                       </span>
                                     )}
@@ -317,7 +319,11 @@ export default function PathDetailPage() {
 
                                 <Link
                                   to={`/topics/${topic._id}`}
-                                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors shrink-0"
+                                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition shrink-0 ${
+                                    isLocked
+                                      ? 'bg-zinc-800 text-zinc-300 border border-zinc-700 hover:bg-zinc-700 hover:text-white'
+                                      : 'bg-white text-zinc-950 hover:bg-zinc-200'
+                                  }`}
                                 >
                                   Open Topic
                                   <ArrowRight className="w-4 h-4" />

@@ -3,13 +3,17 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #121212;
+    color: #ffffff;
+    color-scheme: dark;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   }
 }

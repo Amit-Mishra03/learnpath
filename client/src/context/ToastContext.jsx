@@ -6,18 +6,18 @@ const ToastContext = createContext(null);
 
 const TOAST_STYLES = {
   success: {
-    box: 'border-emerald-200 bg-white text-slate-900',
-    iconWrap: 'bg-emerald-50 text-[#10B981]',
+    box: 'border-emerald-500/30 bg-[#1E1E1E] text-white',
+    iconWrap: 'bg-emerald-500/15 text-emerald-400',
     icon: CheckCircle2,
   },
   error: {
-    box: 'border-red-200 bg-white text-slate-900',
-    iconWrap: 'bg-red-50 text-[#EF4444]',
+    box: 'border-red-500/30 bg-[#1E1E1E] text-white',
+    iconWrap: 'bg-red-500/15 text-red-400',
     icon: AlertCircle,
   },
   info: {
-    box: 'border-blue-200 bg-white text-slate-900',
-    iconWrap: 'bg-blue-50 text-[#2563EB]',
+    box: 'border-zinc-700 bg-[#1E1E1E] text-white',
+    iconWrap: 'bg-zinc-800 text-white',
     icon: Info,
   },
 };
@@ -91,21 +91,21 @@ export function ToastProvider({ children }) {
             <div
               key={toast.id}
               role="status"
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-lg ${meta.box}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border p-3.5 shadow-2xl ${meta.box}`}
             >
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${meta.iconWrap}`}
               >
                 <Icon className="w-4 h-4" />
               </div>
-              <p className="text-sm font-medium text-slate-800 flex-1 pt-1 leading-snug">
+              <p className="text-sm font-medium text-zinc-100 flex-1 pt-1 leading-snug">
                 {toast.message}
               </p>
               <button
                 type="button"
                 onClick={() => removeToast(toast.id)}
                 aria-label="Dismiss notification"
-                className="text-slate-400 hover:text-slate-600 p-1"
+                className="text-zinc-400 hover:text-white p-1 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

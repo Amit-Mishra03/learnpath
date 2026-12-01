@@ -40,36 +40,16 @@ export default function StudentNavbar() {
   };
 
   const settingsActive = location.pathname === '/settings';
-  const isDark =
-    settingsActive ||
-    location.pathname === '/dashboard' ||
-    location.pathname === '/paths';
 
   return (
-    <header
-      className={`border-b sticky top-0 z-20 transition-colors ${
-        isDark
-          ? 'bg-[#1E1E1E] border-zinc-800 text-white'
-          : 'bg-white border-[#E2E8F0] text-slate-900'
-      }`}
-    >
+    <header className="border-b border-zinc-800 bg-[#1E1E1E] text-white sticky top-0 z-20 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Link to="/dashboard" className="flex items-center gap-2.5 shrink-0">
-            <div
-              className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-                isDark ? 'bg-white text-zinc-900' : 'bg-[#2563EB] text-white'
-              }`}
-            >
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white text-zinc-900">
               <BookOpen className="w-5 h-5" />
             </div>
-            <span
-              className={`text-lg font-bold tracking-tight ${
-                isDark ? 'text-white' : 'text-slate-900'
-              }`}
-            >
-              LearnPath
-            </span>
+            <span className="text-lg font-bold tracking-tight text-white">LearnPath</span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-1">
@@ -80,13 +60,9 @@ export default function StudentNavbar() {
                   key={to}
                   to={to}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isDark
-                      ? active
-                        ? 'bg-zinc-800 text-white'
-                        : 'text-zinc-400 hover:bg-zinc-800/60 hover:text-white'
-                      : active
-                        ? 'bg-blue-50 text-[#2563EB]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    active
+                      ? 'bg-zinc-800 text-white'
+                      : 'text-zinc-400 hover:bg-zinc-800/60 hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -103,22 +79,14 @@ export default function StudentNavbar() {
             title="Account Settings"
             aria-label="Account Settings"
             className={`inline-flex items-center gap-2.5 rounded-full sm:rounded-xl p-0.5 sm:px-2.5 sm:py-1 transition-colors ${
-              isDark
-                ? settingsActive
-                  ? 'bg-zinc-800'
-                  : 'hover:bg-zinc-800/70'
-                : settingsActive
-                  ? 'bg-blue-50/70'
-                  : 'hover:bg-slate-50'
+              settingsActive ? 'bg-zinc-800' : 'hover:bg-zinc-800/70'
             }`}
           >
             <div
               className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold overflow-hidden border shrink-0 ${
-                isDark
-                  ? 'border-zinc-500 bg-zinc-800 text-white ring-2 ring-white/25'
-                  : settingsActive
-                    ? 'border-[#2563EB] bg-blue-100 text-[#2563EB] ring-2 ring-[#2563EB]/20'
-                    : 'border-blue-200 bg-blue-50 text-[#2563EB]'
+                settingsActive
+                  ? 'border-white bg-zinc-800 text-white ring-2 ring-white/25'
+                  : 'border-zinc-600 bg-zinc-800 text-white'
               }`}
             >
               {user?.avatarUrl && !avatarError ? (
@@ -133,31 +101,15 @@ export default function StudentNavbar() {
               )}
             </div>
             <div className="hidden md:block text-left">
-              <p
-                className={`text-sm font-medium leading-tight ${
-                  isDark ? 'text-white' : 'text-slate-900'
-                }`}
-              >
-                {user?.name}
-              </p>
-              <p
-                className={`text-xs leading-tight ${
-                  isDark ? 'text-zinc-400' : 'text-slate-500'
-                }`}
-              >
-                {user?.email}
-              </p>
+              <p className="text-sm font-medium leading-tight text-white">{user?.name}</p>
+              <p className="text-xs leading-tight text-zinc-400">{user?.email}</p>
             </div>
           </Link>
 
           <button
             type="button"
             onClick={() => setLogoutModalOpen(true)}
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
-              isDark
-                ? 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white'
-                : 'border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50'
-            }`}
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-sm font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition-colors"
           >
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
@@ -167,11 +119,7 @@ export default function StudentNavbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className={`sm:hidden inline-flex items-center justify-center rounded-lg border p-2 ${
-              isDark
-                ? 'border-zinc-700 text-zinc-200 hover:bg-zinc-800'
-                : 'border-[#E2E8F0] text-slate-700 hover:bg-slate-50'
-            }`}
+            className="sm:hidden inline-flex items-center justify-center rounded-lg border border-zinc-700 p-2 text-zinc-200 hover:bg-zinc-800"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -179,25 +127,9 @@ export default function StudentNavbar() {
       </div>
 
       {mobileOpen && (
-        <div
-          className={`sm:hidden border-t px-4 py-3 space-y-2 ${
-            isDark
-              ? 'border-zinc-800 bg-[#1E1E1E]'
-              : 'border-[#E2E8F0] bg-white'
-          }`}
-        >
-          <div
-            className={`pb-2 border-b flex items-center gap-3 ${
-              isDark ? 'border-zinc-800' : 'border-[#E2E8F0]'
-            }`}
-          >
-            <div
-              className={`w-9 h-9 rounded-full border flex items-center justify-center text-xs font-bold overflow-hidden shrink-0 ${
-                isDark
-                  ? 'border-zinc-600 bg-zinc-800 text-white'
-                  : 'border-blue-200 bg-blue-50 text-[#2563EB]'
-              }`}
-            >
+        <div className="sm:hidden border-t border-zinc-800 bg-[#1E1E1E] px-4 py-3 space-y-2">
+          <div className="pb-2 border-b border-zinc-800 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full border border-zinc-600 bg-zinc-800 text-white flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
               {user?.avatarUrl && !avatarError ? (
                 <img
                   src={user.avatarUrl}
@@ -210,20 +142,8 @@ export default function StudentNavbar() {
               )}
             </div>
             <div className="min-w-0">
-              <p
-                className={`text-sm font-semibold truncate ${
-                  isDark ? 'text-white' : 'text-slate-900'
-                }`}
-              >
-                {user?.name}
-              </p>
-              <p
-                className={`text-xs truncate ${
-                  isDark ? 'text-zinc-400' : 'text-slate-500'
-                }`}
-              >
-                {user?.email}
-              </p>
+              <p className="text-sm font-semibold truncate text-white">{user?.name}</p>
+              <p className="text-xs truncate text-zinc-400">{user?.email}</p>
             </div>
           </div>
 
@@ -235,13 +155,9 @@ export default function StudentNavbar() {
                 to={to}
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                  isDark
-                    ? active
-                      ? 'bg-zinc-800 text-white'
-                      : 'text-zinc-300 hover:bg-zinc-800/60'
-                    : active
-                      ? 'bg-blue-50 text-[#2563EB]'
-                      : 'text-slate-700 hover:bg-slate-50'
+                  active
+                    ? 'bg-zinc-800 text-white'
+                    : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -256,11 +172,7 @@ export default function StudentNavbar() {
               setMobileOpen(false);
               setLogoutModalOpen(true);
             }}
-            className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-              isDark
-                ? 'text-red-400 hover:bg-red-950/40'
-                : 'text-[#EF4444] hover:bg-red-50'
-            }`}
+            className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-400 hover:bg-red-500/10"
           >
             <LogOut className="w-4 h-4" />
             <span>Logout</span>
