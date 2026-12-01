@@ -11,10 +11,10 @@ export function ProtectedRoute({ children, allowedRoles }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+      <div className="min-h-screen flex items-center justify-center bg-[#121212]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-[#2563EB]" />
-          <p className="text-sm font-medium text-slate-600">Verifying session...</p>
+          <div className="h-9 w-9 animate-spin rounded-full border-4 border-zinc-700 border-t-white" />
+          <p className="text-sm font-medium text-zinc-400">Verifying session...</p>
         </div>
       </div>
     );
@@ -36,8 +36,8 @@ export function PublicOnlyRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
-        <div className="h-9 w-9 animate-spin rounded-full border-4 border-slate-200 border-t-[#2563EB]" />
+      <div className="min-h-screen flex items-center justify-center bg-[#121212]">
+        <div className="h-9 w-9 animate-spin rounded-full border-4 border-zinc-700 border-t-white" />
       </div>
     );
   }

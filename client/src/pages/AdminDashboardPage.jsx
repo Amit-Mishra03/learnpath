@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   BarChart3,
@@ -18,6 +19,7 @@ import AdminPathsTab from '../components/admin/AdminPathsTab';
 import AdminStagesTopicsTab from '../components/admin/AdminStagesTopicsTab';
 import AdminResourcesTab from '../components/admin/AdminResourcesTab';
 import AdminQuizzesTab from '../components/admin/AdminQuizzesTab';
+import LogoutConfirmModal from '../components/LogoutConfirmModal';
 
 const ADMIN_SECTIONS = [
   { id: 'overview', label: 'Overview', icon: BarChart3 },
@@ -29,9 +31,17 @@ const ADMIN_SECTIONS = [
 
 export default function AdminDashboardPage() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState(null);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   const [stats, setStats] = useState(null);
   const [paths, setPaths] = useState([]);
@@ -125,7 +135,7 @@ export default function AdminDashboardPage() {
             </div>
             <button
               type="button"
-              onClick={logout}
+              onClick={() => setLogoutModalOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
             >
               <LogOut className="w-4 h-4" />
@@ -224,6 +234,12 @@ export default function AdminDashboardPage() {
           )}
         </main>
       </div>
+
+      <LogoutConfirmModal
+        isOpen={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

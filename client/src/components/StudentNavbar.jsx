@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, Compass, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getUserInitials } from '../utils/userDisplay';
+import LogoutConfirmModal from './LogoutConfirmModal';
 
 export default function StudentNavbar() {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+
+  const handleConfirmLogout = () => {
+    setLogoutModalOpen(false);
+    setMobileOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   useEffect(() => {
     setAvatarError(false);
@@ -142,7 +152,7 @@ export default function StudentNavbar() {
 
           <button
             type="button"
-            onClick={logout}
+            onClick={() => setLogoutModalOpen(true)}
             className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
               isDark
                 ? 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white'
@@ -242,7 +252,10 @@ export default function StudentNavbar() {
 
           <button
             type="button"
-            onClick={logout}
+            onClick={() => {
+              setMobileOpen(false);
+              setLogoutModalOpen(true);
+            }}
             className={`w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
               isDark
                 ? 'text-red-400 hover:bg-red-950/40'
@@ -254,6 +267,12 @@ export default function StudentNavbar() {
           </button>
         </div>
       )}
+
+      <LogoutConfirmModal
+        isOpen={logoutModalOpen}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </header>
   );
 }
