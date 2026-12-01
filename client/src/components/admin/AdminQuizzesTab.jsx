@@ -9,6 +9,9 @@ const EMPTY_QUESTION = () => ({
   explanation: '',
 });
 
+const INPUT_CLASS =
+  'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none';
+
 export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback }) {
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
@@ -107,8 +110,8 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Topic Quizzes</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-white">Topic Quizzes</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Create and edit multiple-choice assessment questions per topic.
           </p>
         </div>
@@ -117,7 +120,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
           type="button"
           onClick={openCreate}
           disabled={topics.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-50 transition shrink-0"
         >
           <Plus className="w-4 h-4" />
           New Quiz
@@ -127,16 +130,16 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm space-y-5"
+          className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 space-y-5"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-white">
               {editingId ? 'Edit Quiz' : 'Create Quiz'}
             </h2>
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="text-slate-400 hover:text-slate-600"
+              className="text-zinc-400 hover:text-white transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -144,13 +147,13 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Topic</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Topic</label>
               <select
                 required
                 disabled={Boolean(editingId)}
                 value={topicId}
                 onChange={(e) => setTopicId(e.target.value)}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm disabled:bg-slate-50"
+                className={`${INPUT_CLASS} disabled:opacity-60`}
               >
                 {(editingId ? topics : topicsWithoutQuiz.length > 0 ? topicsWithoutQuiz : topics).map(
                   (t) => (
@@ -163,7 +166,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Quiz Title
               </label>
               <input
@@ -172,20 +175,20 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., HTML5 & Semantic Markup Quiz"
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
 
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-800">
+              <h3 className="text-sm font-bold text-zinc-200">
                 Questions ({questions.length})
               </h3>
               <button
                 type="button"
                 onClick={addQuestion}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#2563EB] px-3 py-1 text-xs font-semibold text-[#2563EB] hover:bg-blue-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-zinc-700 transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Question
@@ -195,17 +198,17 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
             {questions.map((q, qIdx) => (
               <div
                 key={qIdx}
-                className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 space-y-3"
+                className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-4 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-[#2563EB]">
+                  <span className="font-mono text-xs font-bold text-white">
                     Question {qIdx + 1}
                   </span>
                   {questions.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeQuestion(qIdx)}
-                      className="text-xs font-medium text-[#EF4444] hover:underline"
+                      className="text-xs font-medium text-red-400 hover:text-red-300 transition"
                     >
                       Remove
                     </button>
@@ -218,7 +221,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                   value={q.questionText}
                   onChange={(e) => updateQuestionField(qIdx, 'questionText', e.target.value)}
                   placeholder="Enter question prompt..."
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -232,7 +235,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                           updateQuestionField(qIdx, 'correctOptionIndex', optIdx)
                         }
                         title="Mark as correct option"
-                        className="h-4 w-4 text-[#10B981]"
+                        className="h-4 w-4 accent-white"
                       />
                       <input
                         type="text"
@@ -240,7 +243,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                         value={opt}
                         onChange={(e) => updateOption(qIdx, optIdx, e.target.value)}
                         placeholder={`Option ${optIdx + 1}`}
-                        className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-sm"
+                        className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none"
                       />
                     </div>
                   ))}
@@ -251,7 +254,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                   value={q.explanation}
                   onChange={(e) => updateQuestionField(qIdx, 'explanation', e.target.value)}
                   placeholder="Optional explanation shown after submission..."
-                  className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none"
                 />
               </div>
             ))}
@@ -261,14 +264,14 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm font-medium text-slate-700"
+              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white"
+              className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-60 transition"
             >
               {saving ? 'Saving...' : editingId ? 'Update Quiz' : 'Create Quiz'}
             </button>
@@ -276,9 +279,9 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
         </form>
       )}
 
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-x-auto">
+      <div className="bg-[#1E1E1E] rounded-xl border border-zinc-800 overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-semibold uppercase text-slate-500">
+          <thead className="bg-zinc-900/90 border-b border-zinc-800 text-xs font-semibold uppercase text-zinc-400">
             <tr>
               <th className="px-5 py-3.5">Quiz Title</th>
               <th className="px-5 py-3.5">Topic</th>
@@ -287,24 +290,24 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
               <th className="px-5 py-3.5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-zinc-800">
             {quizzes.map((quiz) => (
-              <tr key={quiz._id} className="hover:bg-slate-50/70">
-                <td className="px-5 py-3.5 font-semibold text-slate-900">{quiz.title}</td>
-                <td className="px-5 py-3.5 text-xs text-slate-600">
+              <tr key={quiz._id} className="hover:bg-zinc-800/50 transition-colors">
+                <td className="px-5 py-3.5 font-semibold text-white">{quiz.title}</td>
+                <td className="px-5 py-3.5 text-xs text-zinc-400">
                   {quiz.topicId?.title || '-'}
                 </td>
-                <td className="px-5 py-3.5 font-mono text-xs">
+                <td className="px-5 py-3.5 font-mono text-xs text-zinc-300">
                   {quiz.questions?.length || 0}
                 </td>
-                <td className="px-5 py-3.5 font-mono text-xs">
+                <td className="px-5 py-3.5 font-mono text-xs text-zinc-300">
                   {quiz.topicId?.passingScore ?? 60}%
                 </td>
                 <td className="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
                   <button
                     type="button"
                     onClick={() => openEdit(quiz)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-700 transition"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     Edit
@@ -312,7 +315,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
                   <button
                     type="button"
                     onClick={() => handleDelete(quiz)}
-                    className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-[#EF4444] hover:bg-red-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-400 hover:bg-red-500/25 transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Delete
@@ -322,7 +325,7 @@ export default function AdminQuizzesTab({ topics, quizzes, onRefresh, onFeedback
             ))}
             {quizzes.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-5 py-8 text-center text-slate-500">
+                <td colSpan={5} className="px-5 py-8 text-center text-zinc-400">
                   No quizzes found.
                 </td>
               </tr>

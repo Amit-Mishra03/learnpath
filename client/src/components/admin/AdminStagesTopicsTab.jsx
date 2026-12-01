@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import api from '../../api/axios';
 
+const INPUT_CLASS =
+  'w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none';
+
 export default function AdminStagesTopicsTab({
   paths,
   stages,
@@ -207,8 +210,8 @@ export default function AdminStagesTopicsTab({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Stages &amp; Topics</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-white">Stages &amp; Topics</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Organize ordered stages, topics, passing thresholds, and topic prerequisites.
           </p>
         </div>
@@ -217,7 +220,7 @@ export default function AdminStagesTopicsTab({
           value={selectedPathId}
           onChange={(e) => setSelectedPathId(e.target.value)}
           aria-label="Filter by learning path"
-          className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-slate-700 focus:border-[#2563EB] focus:outline-none"
+          className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-white focus:ring-1 focus:ring-white outline-none"
         >
           <option value="all">All Learning Paths</option>
           {paths.map((p) => (
@@ -231,12 +234,12 @@ export default function AdminStagesTopicsTab({
       {/* STAGES SECTION */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">Stages</h2>
+          <h2 className="text-lg font-bold text-white">Stages</h2>
           <button
             type="button"
             onClick={openCreateStage}
             disabled={paths.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-50 transition"
           >
             <Plus className="w-4 h-4" />
             New Stage
@@ -246,16 +249,16 @@ export default function AdminStagesTopicsTab({
         {stageFormOpen && (
           <form
             onSubmit={handleStageSubmit}
-            className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm space-y-4"
+            className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-white">
                 {editingStageId ? 'Edit Stage' : 'Create Stage'}
               </h3>
               <button
                 type="button"
                 onClick={() => setStageFormOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-zinc-400 hover:text-white transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -263,14 +266,14 @@ export default function AdminStagesTopicsTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   Learning Path
                 </label>
                 <select
                   required
                   value={stageForm.pathId}
                   onChange={(e) => setStageForm({ ...stageForm, pathId: e.target.value })}
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 >
                   {paths.map((p) => (
                     <option key={p._id} value={p._id}>
@@ -280,38 +283,38 @@ export default function AdminStagesTopicsTab({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Title</label>
                 <input
                   type="text"
                   required
                   value={stageForm.title}
                   onChange={(e) => setStageForm({ ...stageForm, title: e.target.value })}
                   placeholder="Stage 1: Foundations"
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Order</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Order</label>
                 <input
                   type="number"
                   min={1}
                   required
                   value={stageForm.order}
                   onChange={(e) => setStageForm({ ...stageForm, order: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Description
               </label>
               <input
                 type="text"
                 value={stageForm.description}
                 onChange={(e) => setStageForm({ ...stageForm, description: e.target.value })}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                className={INPUT_CLASS}
               />
             </div>
 
@@ -319,14 +322,14 @@ export default function AdminStagesTopicsTab({
               <button
                 type="button"
                 onClick={() => setStageFormOpen(false)}
-                className="rounded-lg border border-[#E2E8F0] px-3.5 py-1.5 text-sm font-medium text-slate-700"
+                className="rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-zinc-700 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#2563EB] px-4 py-1.5 text-sm font-semibold text-white"
+                className="rounded-lg bg-white px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-60 transition"
               >
                 {saving ? 'Saving...' : editingStageId ? 'Update Stage' : 'Create Stage'}
               </button>
@@ -334,9 +337,9 @@ export default function AdminStagesTopicsTab({
           </form>
         )}
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-x-auto">
+        <div className="bg-[#1E1E1E] rounded-xl border border-zinc-800 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-semibold uppercase text-slate-500">
+            <thead className="bg-zinc-900/90 border-b border-zinc-800 text-xs font-semibold uppercase text-zinc-400">
               <tr>
                 <th className="px-5 py-3">Order</th>
                 <th className="px-5 py-3">Stage Title</th>
@@ -344,17 +347,17 @@ export default function AdminStagesTopicsTab({
                 <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-zinc-800">
               {filteredStages.map((stage) => (
-                <tr key={stage._id} className="hover:bg-slate-50/70">
-                  <td className="px-5 py-3.5 font-mono text-xs">{stage.order}</td>
-                  <td className="px-5 py-3.5 font-semibold text-slate-900">{stage.title}</td>
-                  <td className="px-5 py-3.5 text-slate-600">{stage.pathId?.title || '-'}</td>
+                <tr key={stage._id} className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="px-5 py-3.5 font-mono text-xs text-zinc-400">{stage.order}</td>
+                  <td className="px-5 py-3.5 font-semibold text-white">{stage.title}</td>
+                  <td className="px-5 py-3.5 text-zinc-400">{stage.pathId?.title || '-'}</td>
                   <td className="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => openEditStage(stage)}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-700 transition"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       Edit
@@ -362,7 +365,7 @@ export default function AdminStagesTopicsTab({
                     <button
                       type="button"
                       onClick={() => handleDeleteStage(stage)}
-                      className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-[#EF4444] hover:bg-red-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-400 hover:bg-red-500/25 transition"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Delete
@@ -372,7 +375,7 @@ export default function AdminStagesTopicsTab({
               ))}
               {filteredStages.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-5 py-6 text-center text-slate-500">
+                  <td colSpan={4} className="px-5 py-6 text-center text-zinc-400">
                     No stages found.
                   </td>
                 </tr>
@@ -385,12 +388,12 @@ export default function AdminStagesTopicsTab({
       {/* TOPICS SECTION */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900">Topics &amp; Prerequisites</h2>
+          <h2 className="text-lg font-bold text-white">Topics &amp; Prerequisites</h2>
           <button
             type="button"
             onClick={openCreateTopic}
             disabled={stages.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-50 transition"
           >
             <Plus className="w-4 h-4" />
             New Topic
@@ -400,16 +403,16 @@ export default function AdminStagesTopicsTab({
         {topicFormOpen && (
           <form
             onSubmit={handleTopicSubmit}
-            className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm space-y-4"
+            className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-white">
                 {editingTopicId ? 'Edit Topic' : 'Create Topic'}
               </h3>
               <button
                 type="button"
                 onClick={() => setTopicFormOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-zinc-400 hover:text-white transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -417,14 +420,14 @@ export default function AdminStagesTopicsTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   Learning Path
                 </label>
                 <select
                   required
                   value={topicForm.pathId}
                   onChange={(e) => handleTopicPathChange(e.target.value)}
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 >
                   {paths.map((p) => (
                     <option key={p._id} value={p._id}>
@@ -435,12 +438,12 @@ export default function AdminStagesTopicsTab({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Stage</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Stage</label>
                 <select
                   required
                   value={topicForm.stageId}
                   onChange={(e) => setTopicForm({ ...topicForm, stageId: e.target.value })}
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 >
                   <option value="">Select stage...</option>
                   {stagesForTopicForm.map((s) => (
@@ -454,7 +457,7 @@ export default function AdminStagesTopicsTab({
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   Topic Title
                 </label>
                 <input
@@ -463,24 +466,24 @@ export default function AdminStagesTopicsTab({
                   value={topicForm.title}
                   onChange={(e) => setTopicForm({ ...topicForm, title: e.target.value })}
                   placeholder="e.g., REST APIs with Express"
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Order</label>
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Order</label>
                 <input
                   type="number"
                   min={1}
                   required
                   value={topicForm.order}
                   onChange={(e) => setTopicForm({ ...topicForm, order: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   Passing Score (%)
                 </label>
                 <input
@@ -492,43 +495,43 @@ export default function AdminStagesTopicsTab({
                   onChange={(e) =>
                     setTopicForm({ ...topicForm, passingScore: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                  className={INPUT_CLASS}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Description
               </label>
               <textarea
                 rows={2}
                 value={topicForm.description}
                 onChange={(e) => setTopicForm({ ...topicForm, description: e.target.value })}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-2">
+              <label className="block text-xs font-semibold text-zinc-300 mb-2">
                 Prerequisite Topics (multi-select)
               </label>
               {prerequisiteOptions.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-zinc-400">
                   No other topics in this path available as prerequisites yet.
                 </p>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-44 overflow-y-auto rounded-xl border border-[#E2E8F0] p-3 bg-[#F8FAFC]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-44 overflow-y-auto rounded-xl border border-zinc-800 p-3 bg-zinc-900/70">
                   {prerequisiteOptions.map((opt) => (
                     <label
                       key={opt._id}
-                      className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer"
+                      className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={topicForm.prerequisites.includes(opt._id)}
                         onChange={() => togglePrerequisite(opt._id)}
-                        className="h-3.5 w-3.5 rounded text-[#2563EB]"
+                        className="h-3.5 w-3.5 rounded border-zinc-600 bg-zinc-950 accent-white"
                       />
                       <span className="truncate">{opt.title}</span>
                     </label>
@@ -541,14 +544,14 @@ export default function AdminStagesTopicsTab({
               <button
                 type="button"
                 onClick={() => setTopicFormOpen(false)}
-                className="rounded-lg border border-[#E2E8F0] px-3.5 py-1.5 text-sm font-medium text-slate-700"
+                className="rounded-lg border border-zinc-700 bg-zinc-800 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-zinc-700 transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#2563EB] px-4 py-1.5 text-sm font-semibold text-white"
+                className="rounded-lg bg-white px-4 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-60 transition"
               >
                 {saving ? 'Saving...' : editingTopicId ? 'Update Topic' : 'Create Topic'}
               </button>
@@ -556,9 +559,9 @@ export default function AdminStagesTopicsTab({
           </form>
         )}
 
-        <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-x-auto">
+        <div className="bg-[#1E1E1E] rounded-xl border border-zinc-800 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-semibold uppercase text-slate-500">
+            <thead className="bg-zinc-900/90 border-b border-zinc-800 text-xs font-semibold uppercase text-zinc-400">
               <tr>
                 <th className="px-5 py-3">Order</th>
                 <th className="px-5 py-3">Topic</th>
@@ -568,27 +571,29 @@ export default function AdminStagesTopicsTab({
                 <th className="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-zinc-800">
               {filteredTopics.map((topic) => (
-                <tr key={topic._id} className="hover:bg-slate-50/70">
-                  <td className="px-5 py-3.5 font-mono text-xs">
+                <tr key={topic._id} className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="px-5 py-3.5 font-mono text-xs text-zinc-400">
                     {topic.stageId?.order ?? '-'}.{topic.order}
                   </td>
-                  <td className="px-5 py-3.5 font-semibold text-slate-900">{topic.title}</td>
-                  <td className="px-5 py-3.5 text-xs text-slate-600">
+                  <td className="px-5 py-3.5 font-semibold text-white">{topic.title}</td>
+                  <td className="px-5 py-3.5 text-xs text-zinc-400">
                     {topic.stageId?.title || '-'}
                   </td>
-                  <td className="px-5 py-3.5 text-xs text-slate-600">
+                  <td className="px-5 py-3.5 text-xs text-zinc-400">
                     {topic.prerequisites?.length > 0
                       ? topic.prerequisites.map((p) => p.title).join(', ')
                       : 'None'}
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs">{topic.passingScore}%</td>
+                  <td className="px-5 py-3.5 font-mono text-xs text-zinc-300">
+                    {topic.passingScore}%
+                  </td>
                   <td className="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => openEditTopic(topic)}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-700 transition"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       Edit
@@ -596,7 +601,7 @@ export default function AdminStagesTopicsTab({
                     <button
                       type="button"
                       onClick={() => handleDeleteTopic(topic)}
-                      className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-[#EF4444] hover:bg-red-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-400 hover:bg-red-500/25 transition"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Delete
@@ -606,7 +611,7 @@ export default function AdminStagesTopicsTab({
               ))}
               {filteredTopics.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-5 py-6 text-center text-slate-500">
+                  <td colSpan={6} className="px-5 py-6 text-center text-zinc-400">
                     No topics found.
                   </td>
                 </tr>

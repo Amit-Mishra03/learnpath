@@ -159,6 +159,128 @@ describe('JWT Authentication & RBAC Protection', () => {
     expect(res.body.user.role).toBe('student');
   });
 
+  it('blocks student role from GET /api/admin/students with 403', async () => {
+    const studentId = '507f1f77bcf86cd799439012';
+    const student = mockUserDoc({ id: studentId, role: 'student' });
+    const token = jwt.sign({ userId: studentId, role: 'student' }, process.env.JWT_SECRET);
+
+    vi.spyOn(User, 'findById').mockReturnValue({
+      select: vi.fn().mockResolvedValue(student),
+    });
+
+    const res = await request(app)
+      .get('/api/admin/students')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(403);
+  });
+
+  it('allows admin role on GET /api/admin/students with completed topic counts', async () => {
+    const adminId = '507f1f77bcf86cd799439013';
+    const admin = mockUserDoc({ id: adminId, role: 'admin', email: 'admin@learnpath.dev' });
+    const token = jwt.sign({ userId: adminId, role: 'admin' }, process.env.JWT_SECRET);
+    const student1Id = new mongoose.Types.ObjectId('507f1f77bcf86cd799439021');
+    const student2Id = new mongoose.Types.ObjectId('507f1f77bcf86cd799439022');
+
+    vi.spyOn(User, 'findById').mockReturnValue({
+      select: vi.fn().mockResolvedValue(admin),
+    });
+    vi.spyOn(User, 'find').mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        populate: vi.fn().mockReturnValue({
+          sort: vi.fn().mockReturnValue({
+            lean: vi.fn().mockResolvedValue([
+              {
+                _id: student1Id,
+                name: 'Aarav Sharma',
+                email: 'aarav@learnpath.dev',
+                phone: '9876543210',
+                enrollment: {
+                  enrollmentNumber: 'CS2024001',
+                  institution: 'IIT Delhi',
+                  department: 'CSE',
+                  semester: '6th Semester',
+                },
+                learningGoal: 'Full-Stack Web Developer',
+                activePathId: { _id: 'path1', title: 'Full-Stack Web Development' },
+                createdAt: new Date('2026-01-10T00:00:00Z'),
+              },
+              {
+                _id: student2Id,
+                name: 'Priya Verma',
+                email: 'priya@learnpath.dev',
+                phone: '',
+                learningGoal: 'Backend Engineer',
+                activePathId: null,
+                createdAt: new Date('2026-01-09T00:00:00Z'),
+              },
+            ]),
+          }),
+        }),
+      }),
+    });
+    vi.spyOn(UserProgress, 'aggregate').mockResolvedValue([
+      { _id: student1Id, completedTopicsCount: 5 },
+    ]);
+
+    const res = await request(app)
+      .get('/api/admin/students')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.students).toHaveLength(2);
+    expect(res.body.students[0].completedTopicsCount).toBe(5);
+    expect(res.body.students[0].activePathId.title).toBe('Full-Stack Web Development');
+    expect(res.body.students[1].completedTopicsCount).toBe(0);
+  });
+
+  it('allows admin role to view and update own settings via /api/users/me/settings and /personal', async () => {
+    const adminId = '507f1f77bcf86cd799439013';
+    const admin = mockUserDoc({
+      id: adminId,
+      role: 'admin',
+      name: 'Platform Admin',
+      email: 'admin@learnpath.dev',
+    });
+    admin.phone = '9999999999';
+    admin.bio = 'Admin bio';
+    admin.avatarUrl = '';
+    admin.enrollment = {};
+    const token = jwt.sign({ userId: adminId, role: 'admin' }, process.env.JWT_SECRET);
+
+    vi.spyOn(User, 'findById').mockImplementation(() => ({
+      select: vi.fn().mockReturnValue({
+        then: (resolve) => Promise.resolve(admin).then(resolve),
+        populate: vi.fn().mockReturnValue({
+          lean: vi.fn().mockResolvedValue(admin),
+        }),
+      }),
+    }));
+    const updatedAdmin = {
+      ...admin,
+      name: 'Updated Admin',
+      bio: 'Updated bio',
+    };
+    vi.spyOn(User, 'findByIdAndUpdate').mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue(updatedAdmin),
+      }),
+    });
+
+    const getRes = await request(app)
+      .get('/api/users/me/settings')
+      .set('Authorization', `Bearer ${token}`);
+    expect(getRes.status).toBe(200);
+    expect(getRes.body.user.role).toBe('admin');
+
+    const putRes = await request(app)
+      .put('/api/users/me/personal')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ name: 'Updated Admin', bio: 'Updated bio', phone: '9999999999' });
+    expect(putRes.status).toBe(200);
+    expect(putRes.body.user.name).toBe('Updated Admin');
+  });
+
   it('normalizes Mongoose errors cleanly in centralized errorHandler', () => {
     const createMockRes = () => {
       const r = { statusCode: 200, body: null };

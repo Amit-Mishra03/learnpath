@@ -129,6 +129,35 @@ async function getAdminStats(req, res, next) {
   }
 }
 
+async function listAdminStudents(req, res, next) {
+  try {
+    const [students, progressCounts] = await Promise.all([
+      User.find({ role: 'student' })
+        .select('-passwordHash')
+        .populate('activePathId', 'title')
+        .sort({ createdAt: -1 })
+        .lean(),
+      UserProgress.aggregate([
+        { $match: { status: 'completed' } },
+        { $group: { _id: '$userId', completedTopicsCount: { $sum: 1 } } },
+      ]),
+    ]);
+
+    const completedMap = new Map(
+      progressCounts.map((row) => [String(row._id), row.completedTopicsCount])
+    );
+
+    const enriched = students.map((student) => ({
+      ...student,
+      completedTopicsCount: completedMap.get(String(student._id)) || 0,
+    }));
+
+    return res.json({ students: enriched });
+  } catch (err) {
+    next(err);
+  }
+}
+
 // ============================================================================
 // Learning Paths CRUD
 // ============================================================================
@@ -743,6 +772,7 @@ async function deleteQuiz(req, res, next) {
 
 module.exports = {
   getAdminStats,
+  listAdminStudents,
   listAdminPaths,
   createPath,
   updatePath,

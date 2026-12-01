@@ -1,6 +1,7 @@
 const express = require('express');
 const {
   getAdminStats,
+  listAdminStudents,
   listAdminPaths,
   createPath,
   updatePath,
@@ -29,6 +30,7 @@ const router = express.Router();
 router.use(verifyToken, requireAdmin);
 
 router.get('/stats', getAdminStats);
+router.get('/students', listAdminStudents);
 
 router.get('/paths', listAdminPaths);
 router.post('/paths', createPath);

@@ -77,8 +77,8 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Learning Paths</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-bold text-white">Learning Paths</h1>
+          <p className="mt-1 text-sm text-zinc-400">
             Create, publish, or update skill and career-oriented tracks.
           </p>
         </div>
@@ -86,7 +86,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition shrink-0"
         >
           <Plus className="w-4 h-4" />
           New Learning Path
@@ -96,16 +96,16 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border border-[#E2E8F0] p-6 shadow-sm space-y-4"
+          className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-white">
               {editingId ? 'Edit Learning Path' : 'Create Learning Path'}
             </h2>
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="text-slate-400 hover:text-slate-600"
+              className="text-zinc-400 hover:text-white transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -113,39 +113,39 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Title</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Title</label>
               <input
                 type="text"
                 required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g., Full-Stack Web Development"
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Category</label>
               <input
                 type="text"
                 required
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
                 placeholder="Career Track"
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                 Difficulty
               </label>
               <select
                 value={form.difficulty}
                 onChange={(e) => setForm({ ...form, difficulty: e.target.value })}
-                className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-white focus:ring-1 focus:ring-white outline-none"
               >
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
@@ -154,12 +154,12 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
             </div>
 
             <div className="flex items-end pb-2">
-              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.isPublished}
                   onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                  className="h-4 w-4 rounded text-[#2563EB]"
+                  className="h-4 w-4 rounded border-zinc-600 bg-zinc-950 accent-white"
                 />
                 Published (visible to students)
               </label>
@@ -167,7 +167,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
               Description
             </label>
             <textarea
@@ -176,7 +176,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Brief overview of what students will master..."
-              className="w-full rounded-lg border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white focus:ring-1 focus:ring-white outline-none"
             />
           </div>
 
@@ -184,14 +184,14 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-[#E2E8F0] px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 disabled:opacity-60 transition"
             >
               {saving ? 'Saving...' : editingId ? 'Update Path' : 'Create Path'}
             </button>
@@ -199,9 +199,9 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
         </form>
       )}
 
-      <div className="bg-white rounded-2xl border border-[#E2E8F0] shadow-sm overflow-x-auto">
+      <div className="bg-[#1E1E1E] rounded-xl border border-zinc-800 overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-semibold uppercase text-slate-500">
+          <thead className="bg-zinc-900/90 border-b border-zinc-800 text-xs font-semibold uppercase text-zinc-400">
             <tr>
               <th className="px-5 py-3.5">Title</th>
               <th className="px-5 py-3.5">Category</th>
@@ -211,21 +211,21 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
               <th className="px-5 py-3.5 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E2E8F0]">
+          <tbody className="divide-y divide-zinc-800">
             {paths.map((path) => (
-              <tr key={path._id} className="hover:bg-slate-50/70">
-                <td className="px-5 py-4 font-semibold text-slate-900">{path.title}</td>
-                <td className="px-5 py-4 font-mono text-xs text-slate-600">{path.category}</td>
-                <td className="px-5 py-4">{path.difficulty}</td>
-                <td className="px-5 py-4 font-mono text-xs text-slate-600">
+              <tr key={path._id} className="hover:bg-zinc-800/50 transition-colors">
+                <td className="px-5 py-4 font-semibold text-white">{path.title}</td>
+                <td className="px-5 py-4 font-mono text-xs text-zinc-400">{path.category}</td>
+                <td className="px-5 py-4 text-zinc-300">{path.difficulty}</td>
+                <td className="px-5 py-4 font-mono text-xs text-zinc-400">
                   {path.stageCount} stages · {path.topicCount} topics
                 </td>
                 <td className="px-5 py-4">
                   <span
-                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold border ${
                       path.isPublished
-                        ? 'bg-emerald-50 text-[#10B981]'
-                        : 'bg-slate-100 text-slate-500'
+                        ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                        : 'bg-zinc-800 text-zinc-400 border-zinc-700'
                     }`}
                   >
                     {path.isPublished ? 'Published' : 'Draft'}
@@ -235,7 +235,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
                   <button
                     type="button"
                     onClick={() => openEdit(path)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB]"
+                    className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800 px-2.5 py-1 text-xs font-medium text-white hover:bg-zinc-700 transition"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     Edit
@@ -243,7 +243,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
                   <button
                     type="button"
                     onClick={() => handleDelete(path)}
-                    className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-[#EF4444] hover:bg-red-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-xs font-medium text-red-400 hover:bg-red-500/25 transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     Delete
@@ -253,7 +253,7 @@ export default function AdminPathsTab({ paths, onRefresh, onFeedback }) {
             ))}
             {paths.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                <td colSpan={6} className="px-5 py-8 text-center text-zinc-400">
                   No learning paths found. Create one above.
                 </td>
               </tr>
