@@ -30,7 +30,10 @@ export default function StudentNavbar() {
   };
 
   const settingsActive = location.pathname === '/settings';
-  const isDark = settingsActive;
+  const isDark =
+    settingsActive ||
+    location.pathname === '/dashboard' ||
+    location.pathname === '/paths';
 
   return (
     <header

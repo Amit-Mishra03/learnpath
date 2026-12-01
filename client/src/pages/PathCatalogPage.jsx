@@ -6,12 +6,6 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import StudentNavbar from '../components/StudentNavbar';
 
-const DIFFICULTY_STYLES = {
-  Beginner: 'bg-emerald-50 text-[#10B981] border-emerald-200',
-  Intermediate: 'bg-blue-50 text-[#2563EB] border-blue-200',
-  Advanced: 'bg-amber-50 text-[#F59E0B] border-amber-200',
-};
-
 export default function PathCatalogPage() {
   const { refreshUser } = useAuth();
   const toast = useToast();
@@ -83,33 +77,33 @@ export default function PathCatalogPage() {
   }, [paths, search, difficultyFilter]);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#121212] text-white">
       <StudentNavbar />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <main className="max-w-6xl mx-auto px-4 py-8 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-              <Compass className="w-4 h-4" />
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              <Compass className="w-4 h-4 text-white" />
               Learning Path Catalog
             </div>
-            <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Select a Learning Path
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-zinc-400">
               Choose an active track for your dashboard or explore stages and prerequisites.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search paths..."
-                className="w-full sm:w-56 rounded-lg border border-[#E2E8F0] bg-white pl-9 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full sm:w-56 rounded-lg border border-zinc-700 bg-zinc-900 pl-9 pr-3 py-2 text-sm text-white placeholder-zinc-400 focus:border-white focus:outline-none focus:ring-1 focus:ring-white transition-colors"
               />
             </div>
 
@@ -117,7 +111,7 @@ export default function PathCatalogPage() {
               value={difficultyFilter}
               onChange={(e) => setDifficultyFilter(e.target.value)}
               aria-label="Filter by difficulty"
-              className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-slate-700 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white focus:border-white focus:outline-none focus:ring-1 focus:ring-white transition-colors"
             >
               <option value="All">All Levels</option>
               <option value="Beginner">Beginner</option>
@@ -128,7 +122,7 @@ export default function PathCatalogPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-[#EF4444]">
+          <div className="rounded-xl border border-red-500/40 bg-red-950/50 p-4 text-sm text-red-300">
             {error}
           </div>
         )}
@@ -138,19 +132,19 @@ export default function PathCatalogPage() {
             {[1, 2].map((n) => (
               <div
                 key={n}
-                className="bg-white rounded-2xl border border-[#E2E8F0] p-6 animate-pulse space-y-4"
+                className="bg-[#1E1E1E] rounded-xl border border-zinc-800 p-6 animate-pulse space-y-4"
               >
-                <div className="h-5 w-28 bg-slate-200 rounded" />
-                <div className="h-6 w-2/3 bg-slate-200 rounded" />
-                <div className="h-12 w-full bg-slate-100 rounded" />
+                <div className="h-5 w-28 bg-zinc-800 rounded" />
+                <div className="h-6 w-2/3 bg-zinc-800 rounded" />
+                <div className="h-12 w-full bg-zinc-900 rounded" />
               </div>
             ))}
           </div>
         ) : filteredPaths.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E2E8F0] p-10 text-center">
-            <BookOpen className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <h2 className="text-lg font-semibold text-slate-900">No learning paths found</h2>
-            <p className="mt-1 text-sm text-slate-500">
+          <div className="bg-[#1E1E1E] rounded-xl border border-zinc-700/70 p-10 text-center">
+            <BookOpen className="w-10 h-10 text-zinc-500 mx-auto mb-3" />
+            <h2 className="text-lg font-semibold text-white">No learning paths found</h2>
+            <p className="mt-1 text-sm text-zinc-400">
               {paths.length === 0
                 ? 'Run the database seed script (npm run seed in /server) to populate sample paths.'
                 : 'Try adjusting your search or difficulty filter.'}
@@ -161,48 +155,44 @@ export default function PathCatalogPage() {
             {filteredPaths.map((path) => (
               <article
                 key={path._id}
-                className={`bg-white rounded-2xl border p-6 shadow-sm transition-all flex flex-col justify-between ${
+                className={`bg-[#1E1E1E] rounded-xl border p-6 transition-all flex flex-col justify-between ${
                   path.isActive
-                    ? 'border-[#2563EB] ring-1 ring-[#2563EB]/20'
-                    : 'border-[#E2E8F0] hover:border-blue-300 hover:shadow-md'
+                    ? 'border-white/50 ring-1 ring-white/20'
+                    : 'border-zinc-700/70 hover:border-zinc-500'
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 font-mono">
+                    <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-300 font-mono">
                       {path.category}
                     </span>
                     <div className="flex items-center gap-2">
                       {path.isActive && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-xs font-semibold text-[#10B981]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Active Path
                         </span>
                       )}
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                          DIFFICULTY_STYLES[path.difficulty] || 'bg-slate-100 text-slate-700'
-                        }`}
-                      >
+                      <span className="inline-flex items-center rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-semibold text-zinc-300">
                         {path.difficulty}
                       </span>
                     </div>
                   </div>
 
-                  <h2 className="text-xl font-bold text-slate-900">{path.title}</h2>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  <h2 className="text-xl font-semibold text-white">{path.title}</h2>
+                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
                     {path.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-4 text-xs font-medium text-slate-500">
+                <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-4 text-xs font-medium text-zinc-300">
                     <span className="inline-flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-[#2563EB]" />
+                      <Layers className="w-4 h-4 text-zinc-400" />
                       {path.stageCount} {path.stageCount === 1 ? 'Stage' : 'Stages'}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4 text-[#10B981]" />
+                      <BookOpen className="w-4 h-4 text-zinc-400" />
                       {path.topicCount} {path.topicCount === 1 ? 'Topic' : 'Topics'}
                     </span>
                   </div>
@@ -213,7 +203,7 @@ export default function PathCatalogPage() {
                         type="button"
                         disabled={selectingId === path._id}
                         onClick={() => handleSelectActivePath(path._id)}
-                        className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-60 transition-colors"
+                        className="inline-flex items-center rounded-lg bg-zinc-800 text-white border border-zinc-700 px-3 py-2 text-sm font-medium hover:bg-zinc-700 disabled:opacity-50 transition"
                       >
                         {selectingId === path._id ? 'Setting...' : 'Set Active'}
                       </button>
@@ -221,7 +211,7 @@ export default function PathCatalogPage() {
 
                     <Link
                       to={`/paths/${path._id}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition"
                     >
                       Explore Path
                       <ArrowRight className="w-4 h-4" />
